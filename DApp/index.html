@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChainTender - Decentralized Tender Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="4" width="24" height="24" stroke="currentColor" stroke-width="2"/>
+                    <path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>ChainTender</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                <a href="#tenders" class="nav-link" data-section="tenders">All Tenders</a>
+                <a href="#create" class="nav-link" data-section="create">Create Tender</a>
+                <a href="#admin" class="nav-link" data-section="admin">Admin</a>
+            </div>
+            <div class="wallet-info">
+                <div class="wallet-status" id="walletStatus">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Not Connected</span>
+                </div>
+                <button class="btn btn-primary" id="connectWallet">Connect Wallet</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Overview of your tender activities</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18M9 3v18"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Tenders</span>
+                            <span class="stat-value" id="totalTenders">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Active Tenders</span>
+                            <span class="stat-value" id="activeTenders">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">My Bids</span>
+                            <span class="stat-value" id="myBids">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Registered Users</span>
+                            <span class="stat-value" id="registeredUsers">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <div class="empty-state">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            <p>No recent activity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Tenders Section -->
+        <section id="tenders" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>All Tenders</h1>
+                    <p class="subtitle">Browse and bid on available tenders</p>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="ended">Ended</button>
+                    <button class="filter-btn" data-filter="awarded">Awarded</button>
+                </div>
+
+                <div class="tenders-grid" id="tendersGrid">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 3v18"/>
+                        </svg>
+                        <p>No tenders available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Tender Section -->
+        <section id="create" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Create New Tender</h1>
+                    <p class="subtitle">Post a new tender for bidding</p>
+                </div>
+
+                <div class="form-card">
+                    <form id="createTenderForm">
+                        <div class="form-group">
+                            <label for="tenderTitle">Tender Title *</label>
+                            <input type="text" id="tenderTitle" class="form-input" placeholder="e.g., Website Development Project" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tenderDescription">Description *</label>
+                            <textarea id="tenderDescription" class="form-input" rows="5" placeholder="Provide detailed requirements and specifications..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tenderDuration">Duration (hours) *</label>
+                            <input type="number" id="tenderDuration" class="form-input" placeholder="e.g., 72" min="1" required>
+                            <small class="form-help">How long bidders will have to submit their bids</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Create Tender
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Admin Panel</h1>
+                    <p class="subtitle">Manage users and system settings</p>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Register Users -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Register Users</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="registerUserForm">
+                                <div class="form-group">
+                                    <label for="userAddress">User Address</label>
+                                    <input type="text" id="userAddress" class="form-input" placeholder="0x...">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Register User</button>
+                            </form>
+
+                            <div class="divider">OR</div>
+
+                            <form id="registerMultipleForm">
+                                <div class="form-group">
+                                    <label for="multipleAddresses">Multiple Addresses (one per line)</label>
+                                    <textarea id="multipleAddresses" class="form-input" rows="4" placeholder="0x...&#10;0x...&#10;0x..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-secondary">Register Multiple</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Registered Users List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Registered Users</h2>
+                            <button class="btn btn-sm" id="refreshUsers">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6M1 20v-6h6"/>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="users-list" id="usersList">
+                                <div class="empty-state">
+                                    <p>No users registered</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tender Detail Modal -->
+    <div id="tenderModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tender Details</h2>
+                <button class="modal-close" id="closeModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
